@@ -1,0 +1,1 @@
+{const e=document.createElement("script");e.textContent=window.PARTES;window.PARTES=null;document.head.appendChild(e)}
