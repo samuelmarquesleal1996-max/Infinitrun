@@ -46,7 +46,7 @@ header small{letter-spacing:10px;color:#ffb627}h1{font:italic 900 40px/.95 syste
 #trava{font-size:13px;color:#ffb627;margin:0 0 8px;white-space:pre-line}
 #poder{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom,0px));display:none;background:#ffb627;min-width:180px}
 #poder:disabled{background:#0009;color:#fff}
-#info{font-size:12px!important;line-height:1.25}#trava{font-size:12px!important}body,canvas,#e,#d{touch-action:none;-webkit-user-select:none;user-select:none}</style></head><body>
+#info{font-size:12px!important;line-height:1.25}#trava{font-size:12px!important}body,canvas,#e,#d{touch-action:none;-webkit-user-select:none;user-select:none}</style></head><body><div id="carga" style="position:fixed;inset:0;z-index:99;background:#050816;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:800 18px system-ui">INFINIT RUN<div style="width:70%;height:10px;border-radius:9px;background:#fff2"><div id="barra" style="height:100%;width:4%;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div><small id="pct">Carregando…</small></div>
 <div id="vin"></div><div id="hud"><span id="dist">0</span><span id="pow"></span><span id="rec"></span></div>
 <div id="aviso"></div>
 <button class="dir" id="e" aria-label="Esquerda">◀</button><button class="dir" id="d" aria-label="Direita">▶</button>
@@ -57,16 +57,16 @@ header small{letter-spacing:10px;color:#ffb627}h1{font:italic 900 40px/.95 syste
 <button id="btn">CORRER ▶</button><div id="linha"><button id="qual"></button><button id="modo" style="font-size:13px;padding:9px 14px;background:#0008;color:#fff"></button><span id="melhor"></span></div></div></div>
 <button id="poder"></button><div id="fim"><div class="painel"><h2 id="causa"></h2><div id="novo">★ NOVO RECORDE ★</div><div id="pts">0</div><div id="stats"></div><ol id="top"></ol>
 <button id="denovo">Jogar de novo</button> <button id="trocar">Trocar veículo</button></div></div>
-<script src="three.min.js"></script>
-<script src="models.js"></script><script src="extra3.js"></script>
-<script src="extra_parte1.js"></script><script src="extra_parte2.js"></script><script src="extra_junta.js"></script>
-<script src="extra2.js"></script>
-<script src="gt.js"></script>
-<script src="viat.js"></script>
-<script src="novos.js"></script>
+<script src="three.min.js"></script><script>barra.style.width="11%";pct.textContent="11%"</script>
+<script src="models.js"></script><script>barra.style.width="22%";pct.textContent="22%"</script><script src="extra3.js"></script><script>barra.style.width="33%";pct.textContent="33%"</script>
+<script src="extra.js"></script><script>barra.style.width="44%";pct.textContent="44%"</script>
+<script src="extra2.js"></script><script>barra.style.width="55%";pct.textContent="55%"</script>
+<script src="gt.js"></script><script>barra.style.width="66%";pct.textContent="66%"</script>
+<script src="viat.js"></script><script>barra.style.width="77%";pct.textContent="77%"</script>
+<script src="novos.js"></script><script>barra.style.width="88%";pct.textContent="88%"</script>
 <script>
 const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
-let retro=false;try{retro=localStorage.getItem('modo')=='classico'}catch(e){}
+let retro=false;
 if(retro){const L=THREE.TextureLoader.prototype,l=L.load;L.load=function(...a){const fim=a[1];a[1]=x=>{const i=x.image,k=Math.min(1,64/Math.max(i.width,i.height));if(k<1){const c=document.createElement('canvas'),m=v=>Math.max(1,2**Math.round(Math.log2(v*k)));c.width=m(i.width);c.height=m(i.height);c.getContext('2d').drawImage(i,0,0,c.width,c.height);x.image=c;x.needsUpdate=true}fim&&fim(x)};const t=l.apply(this,a);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestMipmapNearestFilter;return t}}
 const CACHE={},TL=new THREE.TextureLoader();
 function modelo(n,envMap){
@@ -378,7 +378,7 @@ function gerar(){
     for(const l of[-1,1])if(!sec.some(q=>proxArv>q.a-10&&proxArv<q.b+10))lateral(proxArv,l);
     if(proxArv%45==0){const l=R()<.5?-1:1,g=new T.Group();g.add(box(.18,7,.18,0x555c68,0,3.5,0),box(1.6,.14,.3,0x555c68,-l*.7,7,0),glow(0xffe2a0,Z[zi(proxArv)].l<.8?3:.6,-l*1.4,6.9,0));add(g,proxArv+7,l*9.6,'cena')}
     if(proxArv%90==0){const p=veiculo('sign'+bolsa('s',8),0,1),b=new T.Box3().setFromObject(p);p.scale.setScalar(Math.min(4/(b.max.y-b.min.y),3));add(p,proxArv+3,rand([-1,1])*9.2,'cena')}
-    if(proxArv%198==0&&/^(ny|centro)$/.test(Z[zi(proxArv)].m))for(const l of[-1,1]){const c=veiculo('cidade',0,120);c.traverse(o=>{o.castShadow=false});add(c,proxArv+60,l*85,'cena')}
+    if(qual>1&&!window.ONLINE&&proxArv%198==0&&/^(ny|centro)$/.test(Z[zi(proxArv)].m))for(const l of[-1,1]){const c=veiculo('cidade',0,120);c.traverse(o=>{o.castShadow=false});add(c,proxArv+60,l*85,'cena')}
     proxArv+=9;
   }
   while(prox<dist+220){
@@ -583,16 +583,16 @@ const claro=sh('uniform sampler2D t;void main(){vec3 c=texture2D(t,v).rgb;float 
 const borra=sh('uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,v).rgb*.227;for(int i=1;i<5;i++){float w=i==1?.195:i==2?.122:i==3?.054:.016;c+=(texture2D(t,v+d*float(i)).rgb+texture2D(t,v-d*float(i)).rgb)*w;}gl_FragColor=vec4(c,1.);}',{t:{value:null},d:{value:new T.Vector2()}});
 const junta=sh('uniform sampler2D a,b;void main(){vec3 c=texture2D(a,v).rgb+texture2D(b,v).rgb*.65;c=(c-.5)*1.08+.5;float l=dot(c,vec3(.3,.6,.1));gl_FragColor=vec4(mix(vec3(l),c,1.15),1.);}',{a:{value:rtC.texture},b:{value:rtA.texture}});
 const passa=(m,alvo)=>{qm.material=m;ren.setRenderTarget(alvo);ren.render(qs,qc)};
-let qual=2,tw=1,th=1;try{const q=localStorage.getItem('qual');if(q!==null)qual=+q}catch(e){}
+let qual=1,tw=1,th=1;try{const q=localStorage.getItem('qual2');if(q!==null)qual=+q}catch(e){}
 function qualidade(){
-  ren.setPixelRatio(retro?Math.min(devicePixelRatio,[1,1.5,2][qual]):Math.min(devicePixelRatio,[1,2,3][qual]));dl.castShadow=!retro&&qual>0;
+  ren.setPixelRatio(retro?Math.min(devicePixelRatio,[1,1.5,2][qual]):Math.min(devicePixelRatio,[.9,1.35,2][qual]));dl.castShadow=qual>1&&!window.ONLINE;
   if(retro){ren.toneMapping=T.NoToneMapping;ren.domElement.style.filter='saturate(1.5) contrast(1.1) brightness(1.05)'}resize();
   const s=ren.getDrawingBufferSize(new T.Vector2());rtC.setSize(s.x,s.y);tw=s.x>>2;th=s.y>>2;rtA.setSize(tw,th);rtB.setSize(tw,th);
   $('qual').textContent='Qualidade: '+['Baixa','Média','Alta'][qual];
 }
-$('qual').onclick=()=>{qual=(qual+1)%3;try{localStorage.setItem('qual',qual)}catch(e){}qualidade()};
+$('qual').onclick=()=>{qual=(qual+1)%3;try{localStorage.setItem('qual2',qual)}catch(e){}qualidade()};
 addEventListener('resize',qualidade);qualidade();
-$('modo').textContent='Modo: '+(retro?'Clássico 🕹️':'HD ✨');
+$('modo').style.display='none';$('modo').textContent='Modo: '+(retro?'Clássico 🕹️':'HD ✨');
 $('modo').onclick=()=>{try{localStorage.setItem('modo',retro?'hd':'classico')}catch(e){}location.reload()};
 if(retro){const feito=new WeakSet(),chapar=()=>scene.traverse(o=>{for(const m of [].concat(o.material||[]))if(!feito.has(m)){feito.add(m);if(m.isMeshStandardMaterial||m.isMeshPhongMaterial){m.flatShading=true;if('roughness' in m){m.roughness=.85;m.metalness=.1;m.envMapIntensity=.5}if('clearcoat' in m)m.clearcoat=0;if('shininess' in m)m.shininess=0;m.needsUpdate=true}}});chapar();setInterval(chapar,500)}
 function desenha(){
@@ -681,12 +681,12 @@ function loop(t){
   camX+=(carX-camX)*Math.min(1,dt*7);
   atirar(dt);bombardear(dt);policia(dt,t);
   if(on||conta||tremor>0){zoom+=((caca&&caca.fase<2?1:0)-zoom)*.05;cam.position.set(camX*.75+(R()-.5)*tremor,7.2+2.8*zoom+(R()-.5)*tremor,11.5+10.5*zoom);cam.lookAt(camX*.55,.8,-15+3*zoom)}
-  if(window.VS)VS();
   else{const a=Math.sin(t/3000)*.9+.5;const q=t/4000;cam.position.set(carX+Math.sin(q)*8.5,3.6,Math.cos(q)*8.5);cam.lookAt(carX,-1.4,0)}
+  if(window.VS)VS();
   if(on&&(oleo>0||Math.abs(vx)>10))solta(1,0x9999aa,carX,.4,2,3,1.6);
   for(const p of PS){if(p.t<=0)continue;p.t-=dt;p.v.y-=12*dt;p.o.position.addScaledVector(p.v,dt);p.o.visible=p.t>0}
   desenha();
 }
 reset();requestAnimationFrame(loop);
-</script><script src="versus.js"></script>
-</body></html>
+</script><script src="versus.js"></script><script>barra.style.width="100%";pct.textContent="100%"</script>
+<script>carga.remove()</script></body></html>
