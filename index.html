@@ -1065,7 +1065,7 @@ $('trocar').onclick=$('menuP').onclick=()=>{
   $('melhor').textContent='🏆 Recorde '+rec;
 };
 $('som').onclick=()=>{audio();mudo=!mudo;if(saida)saida.gain.value=mudo?0:2.2;$('som').textContent=mudo?'🔇':'🔊'};
-try{audio()}catch(e){}addEventListener('pointerdown',()=>{audio()},true);
+addEventListener('pointerdown',()=>{audio()},true);
 
 // Controles touch + swipe + teclado completo
 const dedos=new Map();
@@ -1338,5 +1338,10 @@ reset();requestAnimationFrame(loop);
 </script>
 <script src="versus.js"></script><script>barra.style.width="100%";pct.textContent="100%"</script>
 <script>carga.remove()</script>
+<script id="som30">
+(()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const libera=()=>{audio();if(!ac||pm||document.hidden)return;if(ac.state!='running')ac.resume();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)};
+for(const n of['touchend','pointerup','click','keydown'])document.addEventListener(n,libera,true)})();
+</script>
 </body>
 </html>
