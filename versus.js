@@ -3,9 +3,9 @@ const KEY='AIzaSyCaMb5KuD2ZTQvS54AZdWwYXr0GTdQJAS4',DB='https://infinitrun-617dc
 let tk,es,sala,eu,J={},ativo=false,correndo=false,fimDe=false,prox2,envio=0,atk=0,visto=0,rodada=0,ult=0,quando=0,rival,pistas,seed;
 const el=(h,css)=>{const d=document.createElement('div');d.innerHTML=h;d.style.cssText=css;document.body.append(d);return d};
 let modo='solo',emp=0,recebido=0,pcd2=0,xa=0,vr=0;
-const INFO={solo:['🏁','SOLO','Corrida sem fim, polícia e recordes','#ff9a1f','#c2410c'],corrida:['⚡','CORRIDA ONLINE','Pistas lado a lado, quem vai mais longe','#22d3ee','#1d4ed8'],duelo:['💥','DUELO ONLINE','Mesma pista: empurre e derrube o rival','#f43f5e','#7e22ce']};
+const INFO={solo:['🏁','SOLO','Corrida sem fim, polícia e recordes','#ff9a1f','#c2410c'],corrida:['⚡','CORRIDA ONLINE','Mesma pista, quem vai mais longe','#22d3ee','#1d4ed8'],duelo:['💥','DUELO ONLINE','Mesma pista: empurre e derrube o rival','#f43f5e','#7e22ce']};
 const css=document.createElement('style');css.textContent=`
-.tl{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px;color:#fff;font-family:system-ui,sans-serif;text-align:center;background:radial-gradient(120% 70% at 50% 0,#1e3a8acc,#050816f5 70%);backdrop-filter:blur(6px);animation:surge .45s ease-out}
+.tl{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px;color:#fff;font-family:system-ui,sans-serif;text-align:center;background:radial-gradient(120% 70% at 50% 0,#1e3a8acc,#050816f5 70%);backdrop-filter:blur(6px);animation:surge .45s ease-out}
 .tl h2{margin:0;font:italic 900 40px/1 system-ui;letter-spacing:1px;text-shadow:0 0 24px #38bdf8}.tl small{letter-spacing:8px;color:#fbbf24;font-weight:800}
 .card{width:100%;max-width:360px;display:flex;align-items:center;gap:16px;text-align:left;padding:20px;border:1px solid #fff4;border-radius:22px;color:#fff;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 10px 30px -8px var(--a),inset 0 1px #fff6;transform:skewX(-3deg);animation:entra .5s both;transition:transform .12s}
 .card:active,.pill:active{transform:scale(.96)}.card i{font-size:38px;font-style:normal}.card b{display:block;font:italic 900 21px system-ui}.card span{font-size:13px;opacity:.85}
@@ -19,7 +19,7 @@ const css=document.createElement('style');css.textContent=`
 const home=el('<small>INFINIT RUN</small><h2>CORRIDA<br>SEM FIM</h2>'+Object.entries(INFO).map(([k,v],n)=>`<button class="card" data-m="${k}" style="--a:${v[3]};--b:${v[4]};animation-delay:${n*.1}s"><i>${v[0]}</i><div><b>${v[1]}</b><span>${v[2]}</span></div></button>`).join(''),'');home.className='tl';
 const tela=el('<small>SALA ONLINE</small><h2 id="vtit"></h2><div id="vmsg"></div><button class="pill pri" id="vcriar">CRIAR SALA</button><input class="pill" id="vcod" inputmode="numeric" maxlength="5" placeholder="CÓDIGO"><button class="pill" id="ventrar">ENTRAR</button><button class="pill" id="vsair">‹ VOLTAR</button>','display:none');tela.className='tl';
 const volta=document.createElement('button');volta.id='volta';volta.textContent='‹ Modos';$('menu').append(volta);volta.onclick=()=>home.style.display='flex';
-const placar=el('','position:fixed;top:17%;left:0;right:0;z-index:21;color:#fff;font:900 18px system-ui;text-align:center;text-shadow:0 2px 6px #000;pointer-events:none');
+const placar=el('','position:fixed;top:17%;left:0;right:0;z-index:31;color:#fff;font:900 18px system-ui;text-align:center;text-shadow:0 2px 6px #000;pointer-events:none');
 const inv=document.createElement('button');inv.id='inv';inv.textContent='💥 EMPURRAR';document.body.append(inv);
 home.querySelectorAll('.card').forEach(c=>c.onclick=()=>{modo=c.dataset.m;home.style.display='none';$('btn').dataset.m=modo});
 const correr=$('btn').onclick;$('btn').onclick=e=>{if(modo=='solo')return correr(e);if(!livreC(carroN))return aviso('Escolha um carro liberado');tela.style.display='flex';$('vtit').textContent=INFO[modo][1];msg(INFO[modo][2])};
@@ -44,12 +44,12 @@ function mudou(){
  if(J.r&&J.seed!==undefined&&J.r!==rodada){rodada=J.r;contagem()}
  if(fimDe)botoes();
  const r=rv();if(r&&r.t!==ult){ult=r.t;quando=performance.now()}}
-function limpar(){correndo=false;fimDe=false;atk=visto=pcd2=0;on=false;if(rival){scene.remove(rival);rival=null}inv.style.display='none';placar.style.pointerEvents='none';placar.style.zIndex=21}
+function limpar(){correndo=false;fimDe=false;atk=visto=pcd2=0;on=false;if(rival){scene.remove(rival);rival=null}inv.style.display='none';placar.style.pointerEvents='none';placar.style.zIndex=31}
 function contagem(){limpar();ativo=true;seed=J.seed;modo=J.modo;window.ONLINE=1;qualidade();tela.style.display=home.style.display=$('fim').style.display='none';let n=3;placar.textContent=INFO[modo][1]+' · '+n;const t=setInterval(()=>{if(--n)placar.textContent=INFO[modo][1]+' · '+n;else{clearInterval(t);comecar()}},800)}
 function botoes(){const meu=J['p'+eu]||{},r=rv()||{},q=rodada+1;
  for(const m of['corrida','duelo'])$('vm-'+m).className='pill'+(J.modo==m?' pri':'');
  $('vrev').textContent=meu.q==q?'Esperando o rival…':r.q==q?'⚡ ACEITAR REVANCHE':'↻ REVANCHE'}
-function acabar(res){fimDe=true;on=false;inv.style.display=$('e').style.display=$('d').style.display='none';placar.style.pointerEvents='auto';placar.style.zIndex=30;
+function acabar(res){fimDe=true;on=false;inv.style.display=$('e').style.display=$('d').style.display='none';placar.style.pointerEvents='auto';placar.style.zIndex=36;
  placar.innerHTML='<div style="font-size:30px;margin-bottom:12px">'+res+'</div><button class="pill" id="vm-corrida">⚡ Corrida</button><br><button class="pill" id="vm-duelo">💥 Duelo</button><br><button class="pill pri" id="vrev" style="margin:10px"></button><br><button class="pill" id="vsai">Sair da sala</button>';
  for(const m of['corrida','duelo'])$('vm-'+m).onclick=()=>{J.modo=m;botoes();api('PATCH',sala,{modo:m}).catch(()=>{})};
  $('vrev').onclick=()=>{J['p'+eu]=Object.assign(J['p'+eu]||{},{q:rodada+1});botoes();api('PATCH',sala+'/p'+eu,{q:rodada+1}).then(mudou).catch(()=>{})};
